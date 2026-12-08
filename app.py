@@ -196,8 +196,9 @@ _COPPER_PRICE_RANGE_2023 = (7_850.0, 8_396.5, 9_360.0)
 # published, industry-association capacity-utilization statistic to replace it with. For the
 # other five, the honest finding is not "we didn't look hard enough", each has a real,
 # specific, structural reason no comparable figure is published anywhere:
-#   - Cobalt: ~74% of real 2023 mine output was a copper byproduct (DR Congo) and ~7% a nickel
-#     byproduct (Indonesia), per USGS Mineral Commodity Summaries 2024; byproduct metals are not
+#   - Cobalt: almost never a mine's principal product. USGS Mineral Commodity Summaries 2024
+#     names only two such mines (Idaho, Morocco); DR Congo (74% of 2023 mine output) mines it
+#     from copper deposits and Indonesia (7%) from nickel deposits. Byproduct metals are not
 #     mined against their own dedicated capacity, so no cobalt-specific utilization exists.
 #   - Rare earths: China manages supply through administrative mining and separation quotas
 #     (240,000 t / 230,000 t REO respectively in 2023); USGS's own production figure for China
@@ -386,9 +387,11 @@ MATERIAL_GROUPS = {
         "USGS National Minerals Information Center / Cobalt Institute Cobalt Market Report 2023.",
         "real_slack": _DEFAULT_SLACK,
         "real_slack_note": "No real capacity-utilization figure exists for cobalt, for a structural "
-        "reason, not a lack of looking: about 74% of real 2023 mine output was a copper byproduct "
-        "(DR Congo) and about 7% a nickel byproduct (Indonesia), per USGS Mineral Commodity "
-        "Summaries 2024. Byproduct metals are not mined against their own dedicated capacity, so no "
+        "reason, not a lack of looking: cobalt is almost never a mine's principal product. USGS "
+        "Mineral Commodity Summaries 2024 names only two such mines in the world, one in Idaho and "
+        "one in Morocco; DR Congo, the source of 74% of 2023 mine output, mines it from copper "
+        "deposits, and Indonesia (7%) from nickel deposits. Byproduct metals are not mined against "
+        "their own dedicated capacity, so no "
         "cobalt-specific utilization statistic is published anywhere. 20% remains the same "
         "disclosed, illustrative assumption, not a citation.",
     },

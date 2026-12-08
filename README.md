@@ -92,10 +92,12 @@ spare capacity (republished via Statista, since ICSG's own primary
 publications are subscription-only). No comparable figure exists for
 rare earth metals, lithium, nickel, cobalt or graphite, for real, specific,
 structural reasons documented per material in the dashboard's own "What
-does slack mean" expander, not just "no data found": ~74% of 2023 cobalt
-mine output is a copper byproduct and ~7% a nickel byproduct (USGS Mineral
-Commodity Summaries 2024), and byproduct metals are never mined against
-their own dedicated capacity; China manages rare earth supply through
+does slack mean" expander, not just "no data found": cobalt is almost never a
+mine's principal product (USGS Mineral Commodity Summaries 2024 names only two
+such mines, in Idaho and Morocco; DR Congo, 74% of 2023 mine output, mines it
+from copper deposits and Indonesia, 7%, from nickel deposits), and byproduct
+metals are never mined against their own dedicated capacity; China manages rare
+earth supply through
 administrative mining/separation quotas, so USGS's own reported production
 figure is the quota by construction, no utilization ratio can be derived
 from it; lithium, nickel and graphite have no ICSG-equivalent body
@@ -146,12 +148,13 @@ whole refined-copper network up to a 25% threshold, and under 5% of it from 55% 
 (`CohortSurvivalMFA.project_stock_flows`): inflow, in-use stock and end-of-life outflow
 per year and per material, the account a dynamic MFA is defined by, closing to
 floating-point noise every year (stock(t) - stock(t-1) = inflow(t) - outflow(t), checked in
-`tests/test_stock_flows.py`, worst residual about 2e-9 t). The engine distinguishes the two
-textbook dMFA modes explicitly. Denmark's wind turbines come from a register of assets
-known to be standing, so they are stock-driven, with conditional survival. The EV fleet
-comes from sales figures, so it is **inflow-driven**: each cohort decays from its own sale
-year, and the stock at the snapshot is sales times survival, not total sales. The wind
-case still reproduces dk-wind-mfa's published numbers bit for bit after this refactor.
+`tests/test_stock_flows.py`, worst residual about 2e-9 t). The engine distinguishes the
+modes explicitly. Denmark's wind turbines come from a register of assets known to be
+standing, so they are **register-based**: each turbine is projected forward from its own age
+with conditional survival. The EV fleet comes from sales figures, so it is **inflow-driven**:
+each cohort decays from its own sale year, and the stock at the snapshot is sales times
+survival, not total sales. Data centres, the third mode, are stock-driven (see above). The
+wind case still reproduces dk-wind-mfa's published numbers bit for bit after this refactor.
 
 **End-of-life recovery with real, cited rates** (`mfa_engine/recovery.py`). Material
 leaving service is not material recovered. The functional end-of-life recycling rate
